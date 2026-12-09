@@ -1,119 +1,68 @@
-# 👨‍💻 Pradeep Nath | Computer Engineering & Developer Portfolio
+# 👋 Hello, I'm Pradeep Nath
 
-<p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=22&duration=3000&pause=900&color=59FF8B&center=true&vCenter=true&width=650&lines=Computer+Engineering+Student;Software+Development+Enthusiast;Linux+%26+Open+Source+Explorer;Cybersecurity+Learner;Building+Ideas+Into+Solutions" alt="Typing introduction" />
-</p>
+\<p align="center">   \<img src="[https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=24&pause=1000&color=59FF8B&center=true&vCenter=true&width=750&lines=Computer+Engineering+Student;Software+Developer+in+Progress;Linux+%7C+Open+Source+%7C+Technology;Cybersecurity+%26+Systems+Explorer;Always+Learning%2C+Always+Building](https://readme-typing-svg.demolab.com?font=JetBrains+Mono\&weight=600\&size=24\&pause=1000\&color=59FF8B\&center=true\&vCenter=true\&width=750\&lines=Computer+Engineering+Student;Software+Developer+in+Progress;Linux+%7C+Open+Source+%7C+Technology;Cybersecurity+%26+Systems+Explorer;Always+Learning%2C+Always+Building)" alt="Typing SVG" /> \</p>
 
-<p align="center">
-  <a href="https://pradeepnath1.github.io">
-    <img src="https://img.shields.io/badge/PORTFOLIO-59FF8B?style=for-the-badge&logo=githubpages&logoColor=black" />
-  </a>
-  <a href="https://github.com/PradeepNath1">
-    <img src="https://img.shields.io/badge/GITHUB-181717?style=for-the-badge&logo=github&logoColor=white" />
-  </a>
-  <a href="mailto:pradeepnath.becomp81@fwu.edu.np">
-    <img src="https://img.shields.io/badge/EMAIL-0A66C2?style=for-the-badge&logo=gmail&logoColor=white" />
-  </a>
-</p>
+\<p align="center">   \<a href="[https://pradeepnath1.github.io](https://pradeepnath1.github.io)">     \<img src="[https://img.shields.io/badge/Explore_My_Portfolio-59FF8B?style=for-the-badge&logo=githubpages&logoColor=black](https://img.shields.io/badge/Explore_My_Portfolio-59FF8B?style=for-the-badge\&logo=githubpages\&logoColor=black)" />   \</a> \</p>
 
 ---
 
-## `whoami` — About Me
+## `$ whoami`
 
-Hello! I'm **Pradeep Nath**, a Computer Engineering student interested in building practical, reliable and user-focused digital solutions.
+I'm **Pradeep Nath**, a Computer Engineering student passionate about technology, software development and solving real-world problems through engineering.
 
-I enjoy exploring the intersection of software engineering, web development, databases, Linux systems, cybersecurity fundamentals and geospatial technologies.
+I enjoy working with code, exploring Linux environments, developing web applications and learning how modern technologies work.
 
-- 🎓 Computer Engineering
-- 💻 Interested in software and web development
-- 🐧 Exploring Linux and open-source technologies
-- 🔐 Learning cybersecurity and secure development
-- 🌍 Interested in open mapping and geospatial technology
-- 🚀 Focused on continuous learning and practical projects
+- 🎓 Computer Engineering Student
+- 💻 Software & Web Development
+- 🐧 Linux and Open Source
+- 🔐 Cybersecurity Fundamentals
+- 🌍 Geospatial Technology & Open Mapping
+- 🚀 Building projects and expanding my technical knowledge
 
-> Think critically. Build responsibly. Keep learning.
+## `$ tech-stack`
 
-## `tech --stack` — Technology Stack
+| Category          | Technologies                     |
+| ----------------- | -------------------------------- |
+| Programming       | C, C++, Java, Python, JavaScript |
+| Frontend          | HTML5, CSS3, JavaScript          |
+| Database          | MySQL, SQL                       |
+| Operating Systems | Linux, Ubuntu                    |
+| Tools             | Git, GitHub, VS Code             |
 
-### Programming Languages
+## `$ featured-projects`
 
-![C](https://img.shields.io/badge/C-00599C?style=flat-square&logo=c&logoColor=white)
-![C++](https://img.shields.io/badge/C++-00599C?style=flat-square&logo=cplusplus&logoColor=white)
-![Java](https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
+| Project             | Description                              | Link                                               |
+| ------------------- | ---------------------------------------- | -------------------------------------------------- |
+| LIMS                | Laboratory Information Management System | [Repository](https://github.com/PradeepNath1/LIMS) |
+| Developer Portfolio | Interactive hacker-inspired portfolio    | [Website](https://pradeepnath1.github.io)          |
 
-### Web Technologies
+## `$ current-focus`
 
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
+- Improving programming and problem-solving skills
+- Building practical web applications
+- Learning database design and management
+- Exploring Linux and system administration
+- Studying defensive cybersecurity fundamentals
+- Contributing to open-source and mapping communities
 
-### Database Technologies
+## `$ connect`
 
-![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white)
-![SQL](https://img.shields.io/badge/SQL-4479A1?style=flat-square&logo=databricks&logoColor=white)
+\<p align="center">
+&#x20; \<a href="[https://github.com/PradeepNath1](https://github.com/PradeepNath1)">
+&#x20;   \<img src="[https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github](https://img.shields.io/badge/GitHub-181717?style=for-the-badge\&logo=github)" />
+&#x20; \</a>
+&#x20; \<a href="[https://www.linkedin.com/in/pradeep-nath-437375316/](https://www.linkedin.com/in/pradeep-nath-437375316/)">
+&#x20;   \<img src="[https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge\&logo=linkedin)" />
+&#x20; \</a>
+&#x20; \<a href="mailto\:pradeepnath.becomp81\@fwu.edu.np">
+&#x20;   \<img src="[https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white](https://img.shields.io/badge/Email-EA4335?style=for-the-badge\&logo=gmail\&logoColor=white)" />
+&#x20; \</a>
+\</p>
 
-### Development Tools & Platforms
+\<p align="center">
+&#x20; \<i>"Think critically. Build responsibly. Keep learning."\</i>
+\</p>
 
-![Linux](https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=black)
-![Ubuntu](https://img.shields.io/badge/Ubuntu-E95420?style=flat-square&logo=ubuntu&logoColor=white)
-![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white)
-![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white)
-![VS Code](https://img.shields.io/badge/VS_Code-007ACC?style=flat-square&logo=visualstudiocode&logoColor=white)
-
-## `projects --featured` — Featured Projects
-
-### 01. Laboratory Information Management System
-
-**LIMS — Laboratory Information Management System**
-
-A web-based laboratory management project focused on organizing laboratory workflows and information.
-
-- Web interface development
-- Laboratory information organization
-- User-focused dashboard design
-
-[View LIMS Repository](https://github.com/PradeepNath1/LIMS)
-
-### 02. Personal Developer Portfolio
-
-A responsive developer portfolio with a dark hacker-inspired interface, Matrix-style background, interactive simulated terminal and GitHub repository integration.
-
-- Responsive interface
-- HTML, CSS and JavaScript
-- Animated user experience
-
-[Visit Live Portfolio](https://pradeepnath1.github.io)
-
-## `interests --explore`
-
-- Software Engineering
-- Linux & System Administration
-- Cybersecurity Fundamentals
-- Web Application Development
-- Database Management
-- Open Source Collaboration
-- Geographic Information Systems
-
-## `connect --network`
-
-<p align="center">
-  <a href="https://github.com/PradeepNath1">
-    <img src="https://img.shields.io/badge/GitHub-PradeepNath1-181717?style=for-the-badge&logo=github" />
-  </a>
-  <a href="https://www.linkedin.com/in/pradeep-nath-437375316/">
-    <img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin" />
-  </a>
-  <a href="mailto:pradeepnath.becomp81@fwu.edu.np">
-    <img src="https://img.shields.io/badge/Email-Contact-EA4335?style=for-the-badge&logo=gmail&logoColor=white" />
-  </a>
-</p>
-
-<p align="center">
-  <i>Learning continuously. Engineering thoughtfully. Building for impact.</i>
-</p>
-
-<p align="center">
-  <b>© Pradeep Nath</b>
-</p>
+\<p align="center">
+&#x20; \<sub>Thanks for visiting my GitHub profile!\</sub>
+\</p>
