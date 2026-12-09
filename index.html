@@ -13,7 +13,381 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
-    :root {
+    
+/* ==========================================
+   PROFESSIONAL GITHUB ANALYTICS DASHBOARD
+========================================== */
+
+#github {
+  position: relative;
+}
+
+.gh-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 17px;
+  margin-top: 42px;
+}
+
+.gh-stat-card {
+  padding: 25px;
+  background: linear-gradient(
+    145deg,
+    rgba(17, 39, 25, .95),
+    rgba(8, 19, 12, .95)
+  );
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  position: relative;
+  overflow: hidden;
+  transition: .3s ease;
+}
+
+.gh-stat-card::after {
+  content: "";
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  background: rgba(99, 223, 160, .09);
+  filter: blur(45px);
+  right: -30px;
+  bottom: -40px;
+}
+
+.gh-stat-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--green);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, .25);
+}
+
+.gh-stat-top {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font: 10px var(--mono);
+  letter-spacing: 1px;
+}
+
+.gh-stat-top span:last-child {
+  font-size: 19px;
+  color: var(--green);
+}
+
+.gh-stat-card strong {
+  display: block;
+  font: 700 43px var(--mono);
+  color: var(--green);
+  margin: 23px 0 8px;
+}
+
+.gh-stat-card small {
+  font: 9px var(--mono);
+  color: var(--muted);
+  letter-spacing: 1px;
+}
+
+.gh-panel {
+  margin-top: 25px;
+  padding: 30px;
+  background: rgba(10, 23, 15, .88);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  transition: border-color .3s;
+}
+
+.gh-panel:hover {
+  border-color: rgba(99, 223, 160, .4);
+}
+
+.gh-panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.gh-panel-heading h3 {
+  font-size: 21px;
+  margin-top: 5px;
+}
+
+.gh-panel-heading a {
+  color: var(--green);
+  font: 11px var(--mono);
+}
+
+.gh-panel-heading a:hover {
+  color: var(--green-bright);
+}
+
+.gh-panel-label {
+  color: var(--green);
+  font: 10px var(--mono);
+  letter-spacing: 2px;
+}
+
+.gh-live {
+  color: var(--green);
+  font: 10px var(--mono);
+  white-space: nowrap;
+}
+
+.gh-calendar {
+  width: 100%;
+  min-height: 120px;
+  overflow-x: auto;
+  padding: 15px 0;
+}
+
+.gh-calendar img {
+  display: block;
+  width: 100%;
+  min-width: 620px;
+  height: auto;
+  filter: hue-rotate(0deg);
+}
+
+.gh-fallback {
+  display: none;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.gh-fallback a {
+  color: var(--green);
+}
+
+.gh-legend {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  color: var(--muted);
+  font: 10px var(--mono);
+  margin-top: 12px;
+}
+
+.gh-legend i {
+  width: 11px;
+  height: 11px;
+  border-radius: 2px;
+  display: inline-block;
+}
+
+.level-0 { background: #17231b; }
+.level-1 { background: #174b30; }
+.level-2 { background: #21864c; }
+.level-3 { background: #36b66b; }
+.level-4 { background: #63dfa0; }
+
+/* LANGUAGE DISTRIBUTION */
+
+.gh-languages {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.gh-language-item {
+  display: grid;
+  grid-template-columns: 120px 1fr 45px;
+  align-items: center;
+  gap: 15px;
+}
+
+.gh-language-name {
+  font: 12px var(--mono);
+  color: #d6e3d9;
+}
+
+.gh-language-bar {
+  height: 8px;
+  background: #17231b;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.gh-language-fill {
+  height: 100%;
+  width: 0;
+  border-radius: 20px;
+  background: linear-gradient(90deg, #21864c, #83ffb8);
+  transition: width 1.2s ease;
+}
+
+.gh-language-percent {
+  color: var(--green);
+  font: 11px var(--mono);
+  text-align: right;
+}
+
+/* REPOSITORY CARDS */
+
+.gh-repositories {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.gh-repo-card {
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: rgba(7, 16, 12, .65);
+  transition: .3s;
+}
+
+.gh-repo-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--green);
+  background: #102018;
+}
+
+.gh-repo-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.gh-repo-title a {
+  color: var(--green);
+  font-size: 15px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.gh-repo-title span {
+  color: var(--muted);
+  font: 9px var(--mono);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 3px 7px;
+}
+
+.gh-repo-card p {
+  min-height: 45px;
+  font-size: 12px;
+  line-height: 1.8;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.gh-repo-meta {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+  font: 10px var(--mono);
+  color: var(--muted);
+}
+
+.gh-repo-meta span:first-child {
+  color: var(--green);
+}
+
+/* PROFILE CTA */
+
+.gh-profile-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  padding: 35px;
+  margin-top: 25px;
+  border: 1px solid rgba(99, 223, 160, .35);
+  border-radius: 10px;
+  background: linear-gradient(
+    110deg,
+    rgba(27, 76, 44, .35),
+    rgba(8, 19, 12, .85)
+  );
+}
+
+.gh-profile-link h3 {
+  font-size: 22px;
+  margin: 8px 0;
+}
+
+.gh-profile-link p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* LOADING */
+
+.gh-loading {
+  color: var(--muted);
+  font: 12px var(--mono);
+  padding: 15px 0;
+}
+
+.gh-error {
+  color: #e5a2a2;
+  font-size: 12px;
+}
+
+/* RESPONSIVE ANALYTICS */
+
+@media(max-width: 900px) {
+  .gh-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media(max-width: 600px) {
+  .gh-stats-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .gh-stat-card {
+    padding: 17px;
+  }
+
+  .gh-stat-card strong {
+    font-size: 30px;
+  }
+
+  .gh-stat-top {
+    font-size: 8px;
+  }
+
+  .gh-panel {
+    padding: 19px;
+  }
+
+  .gh-panel-heading {
+    align-items: flex-start;
+  }
+
+  .gh-panel-heading h3 {
+    font-size: 17px;
+  }
+
+  .gh-repositories {
+    grid-template-columns: 1fr;
+  }
+
+  .gh-language-item {
+    grid-template-columns: 85px 1fr 38px;
+    gap: 8px;
+  }
+
+  .gh-profile-link {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 23px;
+  }
+
+  .gh-legend {
+    font-size: 8px;
+    gap: 4px;
+  }
+}
+:root {
       --bg: #07100c;
       --panel: #0b1711;
       --panel-light: #102018;
@@ -1675,6 +2049,295 @@
     if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       drawMatrix();
     }
+
+// ==========================================
+// LIVE GITHUB API INTEGRATION
+// ==========================================
+
+const GITHUB_USERNAME = "PradeepNath1";
+
+const githubElements = {
+  repos: document.getElementById("ghRepos"),
+  followers: document.getElementById("ghFollowers"),
+  stars: document.getElementById("ghStars"),
+  forks: document.getElementById("ghForks"),
+  languages: document.getElementById("ghLanguages"),
+  repositories: document.getElementById("ghRepositories")
+};
+
+// Animate numerical statistics
+
+function animateGitHubNumber(element, target) {
+  const duration = 1000;
+  const startTime = performance.now();
+
+  function update(currentTime) {
+    const progress = Math.min(
+      (currentTime - startTime) / duration,
+      1
+    );
+
+    const eased = 1 - Math.pow(1 - progress, 3);
+
+    element.textContent = Math.round(target * eased).toLocaleString();
+
+    if (progress < 1) {
+      requestAnimationFrame(update);
+    }
+  }
+
+  requestAnimationFrame(update);
+}
+
+// Safely create an element with text
+
+function createGitHubElement(tag, className, text) {
+  const element = document.createElement(tag);
+  element.className = className;
+  element.textContent = text;
+  return element;
+}
+
+// Load GitHub data
+
+async function loadGitHubDashboard() {
+  const loadingMessage = "Loading...";
+
+  Object.values(githubElements).forEach(element => {
+    if (element && element.tagName !== "STRONG") {
+      element.setAttribute("aria-busy", "true");
+    }
+  });
+
+  try {
+    const headers = {
+      "Accept": "application/vnd.github+json"
+    };
+
+    const [userResponse, repoResponse] = await Promise.all([
+      fetch(
+        `https://api.github.com/users/${GITHUB_USERNAME}`,
+        { headers }
+      ),
+      fetch(
+        `https://api.github.com/users/${GITHUB_USERNAME}/repos?per_page=100&sort=updated`,
+        { headers }
+      )
+    ]);
+
+    if (!userResponse.ok || !repoResponse.ok) {
+      throw new Error(
+        "GitHub API unavailable. Please try again later."
+      );
+    }
+
+    const user = await userResponse.json();
+    const repos = await repoResponse.json();
+
+    // PUBLIC ACCOUNT STATISTICS
+
+    const totalStars = repos.reduce(
+      (sum, repo) => sum + repo.stargazers_count,
+      0
+    );
+
+    const totalForks = repos.reduce(
+      (sum, repo) => sum + repo.forks_count,
+      0
+    );
+
+    animateGitHubNumber(
+      githubElements.repos,
+      user.public_repos
+    );
+
+    animateGitHubNumber(
+      githubElements.followers,
+      user.followers
+    );
+
+    animateGitHubNumber(
+      githubElements.stars,
+      totalStars
+    );
+
+    animateGitHubNumber(
+      githubElements.forks,
+      totalForks
+    );
+
+    // LANGUAGE DISTRIBUTION
+    // Counts repositories by their primary language.
+
+    const languageCounts = {};
+
+    repos.forEach(repo => {
+      if (repo.language) {
+        languageCounts[repo.language] =
+          (languageCounts[repo.language] || 0) + 1;
+      }
+    });
+
+    const languageEntries = Object.entries(languageCounts)
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 7);
+
+    githubElements.languages.replaceChildren();
+
+    const languageTotal = languageEntries.reduce(
+      (sum, item) => sum + item[1],
+      0
+    );
+
+    if (!languageTotal) {
+      githubElements.languages.append(
+        createGitHubElement(
+          "p",
+          "gh-loading",
+          "No public repository language data available yet."
+        )
+      );
+    }
+
+    languageEntries.forEach(([language, count]) => {
+      const percentage = Math.round(
+        count / languageTotal * 100
+      );
+
+      const item = document.createElement("div");
+      item.className = "gh-language-item";
+
+      const name = createGitHubElement(
+        "span",
+        "gh-language-name",
+        language
+      );
+
+      const bar = document.createElement("div");
+      bar.className = "gh-language-bar";
+
+      const fill = document.createElement("div");
+      fill.className = "gh-language-fill";
+
+      bar.appendChild(fill);
+
+      const percent = createGitHubElement(
+        "span",
+        "gh-language-percent",
+        percentage + "%"
+      );
+
+      item.append(name, bar, percent);
+      githubElements.languages.appendChild(item);
+
+      requestAnimationFrame(() => {
+        fill.style.width = percentage + "%";
+      });
+    });
+
+    // RECENT REPOSITORIES
+
+    githubElements.repositories.replaceChildren();
+
+    const visibleRepos = repos
+      .filter(repo => !repo.fork)
+      .sort((a, b) =>
+        new Date(b.updated_at) - new Date(a.updated_at)
+      )
+      .slice(0, 4);
+
+    if (!visibleRepos.length) {
+      githubElements.repositories.append(
+        createGitHubElement(
+          "p",
+          "gh-loading",
+          "No public repositories available yet."
+        )
+      );
+    }
+
+    visibleRepos.forEach(repo => {
+      const card = document.createElement("article");
+      card.className = "gh-repo-card";
+
+      const title = document.createElement("div");
+      title.className = "gh-repo-title";
+
+      const link = document.createElement("a");
+      link.href = repo.html_url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = repo.name;
+
+      const visibility = createGitHubElement(
+        "span",
+        "",
+        repo.private ? "PRIVATE" : "PUBLIC"
+      );
+
+      title.append(link, visibility);
+
+      const description = createGitHubElement(
+        "p",
+        "",
+        repo.description || "No repository description provided."
+      );
+
+      const meta = document.createElement("div");
+      meta.className = "gh-repo-meta";
+
+      const language = createGitHubElement(
+        "span",
+        "",
+        "● " + (repo.language || "Other")
+      );
+
+      const stars = createGitHubElement(
+        "span",
+        "",
+        "☆ " + repo.stargazers_count
+      );
+
+      const forks = createGitHubElement(
+        "span",
+        "",
+        "⑂ " + repo.forks_count
+      );
+
+      meta.append(language, stars, forks);
+      card.append(title, description, meta);
+
+      githubElements.repositories.appendChild(card);
+    });
+
+    // Update status
+
+    document.querySelectorAll(".gh-panel").forEach(panel => {
+      panel.querySelectorAll("[aria-busy]").forEach(element => {
+        element.removeAttribute("aria-busy");
+      });
+    });
+
+  } catch (error) {
+    console.error("GitHub dashboard error:", error);
+
+    Object.values(githubElements).forEach(element => {
+      if (element && element.tagName !== "STRONG") {
+        element.replaceChildren(
+          createGitHubElement(
+            "p",
+            "gh-error",
+            "Unable to load data. Visit GitHub directly."
+          )
+        );
+      }
+    });
+  }
+}
+
+// Start the dashboard
+
+loadGitHubDashboard();
 
   </script>
 
