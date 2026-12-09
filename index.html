@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#09110d" />
+  <meta name="description" content="Pradeep Nath is a Computer Engineering student specializing in software development, web technologies, databases, Linux, and geospatial technology." />
+  <title>Pradeep Nath | Engineer & Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <canvas id="matrix" aria-hidden="true"></canvas>
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Pradeep Nath home">
+      <span class="brand-mark">PN<span>_</span></span>
+      <span class="brand-name">PRADEEP<span>NATH</span></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <nav class="nav" id="nav">
+      <a href="#about">About</a>
+      <a href="#skills">Stack</a>
+      <a href="#projects">Projects</a>
+      <a href="#lab">Research</a>
+      <a href="#contact">Contact</a>
+      <a class="nav-terminal" href="#terminal"><span>⌘</span> Terminal</a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="hero section-wrap" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> OPEN TO COLLABORATION <span class="eyebrow-line"></span> NEPAL</div>
+        <p class="hero-kicker">COMPUTER ENGINEERING · SOFTWARE DEVELOPMENT</p>
+        <h1>Pradeep <span>Nath</span><i class="cursor">_</i></h1>
+        <div class="role-line"><span class="prompt">I build with purpose.</span> <span id="typedRole">Computer Engineering Student</span></div>
+        <p class="hero-description">
+          Computer Engineering student with interests in full-stack development,
+          Linux, databases, open source and geospatial technology. I turn practical
+          ideas into reliable, well-documented software.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#projects">Explore projects <span>↗</span></a>
+          <a class="btn btn-ghost" href="https://github.com/PradeepNath1" target="_blank" rel="noreferrer">GitHub profile <span>↗</span></a>
+        </div>
+        <div class="hero-meta">
+          <span><b class="meta-dot"></b> Building & learning</span>
+          <span><b>01</b> Computer Engineering</span>
+          <span><b>NP</b> Nepal</span>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="core-card">
+          <div class="core-top"><span>IDENTITY.NODE</span><span class="live-indicator">● ACTIVE</span></div>
+          <div class="avatar-frame">
+            <div class="avatar-monogram">PN<span>_</span></div>
+            <div class="avatar-ring"></div>
+          </div>
+          <div class="core-name">Pradeep Nath</div>
+          <div class="core-role">COMPUTER ENGINEER · DEVELOPER</div>
+          <div class="core-divider"></div>
+          <div class="core-stats">
+            <div><strong>01</strong><small>ENGINEERING</small></div>
+            <div><strong>∞</strong><small>CURIOSITY</small></div>
+            <div><strong>24/7</strong><small>LEARNING</small></div>
+          </div>
+          <div class="core-footer"><span>SECURE CONNECTION</span><span>●●●</span></div>
+        </div>
+        <div class="float-tag tag-top"><span>01</span> SYSTEMS THINKING</div>
+        <div class="float-tag tag-bottom"><span>02</span> BUILD / TEST / IMPROVE</div>
+      </div>
+      <a class="scroll-cue" href="#about"><span></span> SCROLL TO EXPLORE</a>
+    </section>
+
+    <section class="section-wrap section" id="about">
+      <div class="section-heading reveal">
+        <span class="section-index">01 / PROFILE</span>
+        <h2>Beyond the <em>keyboard.</em></h2>
+        <p>A developer mindset grounded in engineering fundamentals.</p>
+      </div>
+      <div class="about-grid">
+        <article class="panel about-panel reveal">
+          <div class="panel-label"><span class="panel-icon">⌁</span> ABOUT.MD</div>
+          <p class="about-lead">I’m a Computer Engineering student who enjoys turning complex ideas into useful, well-structured applications.</p>
+          <p>My interests span full-stack development, database systems, Linux, open-source collaboration and geospatial technologies. I value clear documentation, thoughtful interfaces and solutions that solve real problems.</p>
+          <p>I’m continuously strengthening my technical foundations through coursework, practical projects and experimentation.</p>
+          <div class="quote-line">“Think critically. Build responsibly. Keep learning.”</div>
+        </article>
+        <div class="principles reveal">
+          <div class="principle"><span class="principle-number">A</span><div><h3>Engineering first</h3><p>Understand the problem before choosing the technology.</p></div></div>
+          <div class="principle"><span class="principle-number">B</span><div><h3>Security aware</h3><p>Learn secure development and responsible security practices.</p></div></div>
+          <div class="principle"><span class="principle-number">C</span><div><h3>Open collaboration</h3><p>Share knowledge, document work and contribute meaningfully.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-wrap section" id="skills">
+      <div class="section-heading reveal">
+        <span class="section-index">02 / TOOLKIT</span>
+        <h2>Tools of the <em>trade.</em></h2>
+        <p>A growing toolkit — technologies I work with or am exploring.</p>
+      </div>
+      <div class="skills-grid">
+        <article class="skill-card reveal"><div class="skill-card-head"><span>01</span><span>01 / CODE</span></div><div class="skill-symbol">&lt;/&gt;</div><h3>Programming</h3><p>C · C++ · Java · Python · JavaScript</p><div class="skill-bar"><i style="width:78%"></i></div></article>
+        <article class="skill-card reveal"><div class="skill-card-head"><span>02</span><span>02 / WEB</span></div><div class="skill-symbol">◫</div><h3>Web development</h3><p>HTML · CSS · JavaScript · Responsive UI</p><div class="skill-bar"><i style="width:74%"></i></div></article>
+        <article class="skill-card reveal"><div class="skill-card-head"><span>03</span><span>03 / DATA</span></div><div class="skill-symbol">▤</div><h3>Databases</h3><p>MySQL · SQL · Data modelling</p><div class="skill-bar"><i style="width:68%"></i></div></article>
+        <article class="skill-card reveal"><div class="skill-card-head"><span>04</span><span>04 / SYSTEMS</span></div><div class="skill-symbol">⌘</div><h3>Systems & tools</h3><p>Linux · Ubuntu · Git · GitHub · VS Code</p><div class="skill-bar"><i style="width:72%"></i></div></article>
+      </div>
+      <p class="skills-note"><span>NOTE //</span> Progress bars are visual design elements, not measured proficiency scores.</p>
+    </section>
+
+    <section class="section-wrap section" id="projects">
+      <div class="section-heading reveal">
+        <span class="section-index">03 / SELECTED WORK</span>
+        <h2>Built to solve <em>problems.</em></h2>
+        <p>A selection of projects and engineering work. Explore the repositories for current details.</p>
+      </div>
+      <div class="project-grid">
+        <article class="project-card project-feature reveal">
+          <div class="project-visual lims-visual"><div class="visual-top"><span>PROJECT_001</span><span>WEB APP</span></div><div class="lims-window"><div class="window-dots">● ● ●</div><div class="lims-title">LAB<span> / </span>MANAGEMENT</div><div class="lims-bars"><i></i><i></i><i></i><i></i></div><div class="lims-grid"><b></b><b></b><b></b><b></b></div></div><div class="visual-code">01 // LIMS SYSTEM</div></div>
+          <div class="project-info"><div class="project-type">HEALTH TECHNOLOGY / WEB</div><h3>Laboratory Information Management System</h3><p>A digital laboratory management project focused on organizing laboratory workflows and information.</p><div class="tag-list"><span>HTML</span><span>CSS</span><span>JavaScript</span></div><a href="https://github.com/PradeepNath1/LIMS" target="_blank" rel="noreferrer" class="text-link">View repository <span>↗</span></a></div>
+        </article>
+        <article class="project-card reveal">
+          <div class="project-visual portfolio-visual"><div class="visual-top"><span>PROJECT_002</span><span>PORTFOLIO</span></div><div class="portfolio-screen"><div class="screen-sidebar"></div><div class="screen-content"><i></i><i></i><i></i><b></b></div></div><div class="visual-code">02 // PERSONAL WEB</div></div>
+          <div class="project-info"><div class="project-type">PERSONAL BRAND / WEB</div><h3>Developer Portfolio</h3><p>A home for my engineering journey, technical interests and selected work.</p><div class="tag-list"><span>HTML</span><span>CSS</span><span>JavaScript</span></div><a href="https://PradeepNath1.github.io" target="_blank" rel="noreferrer" class="text-link">Visit website <span>↗</span></a></div>
+        </article>
+      </div>
+      <div class="github-repos panel reveal">
+        <div><span class="panel-label">LIVE DATA / GITHUB API</span><h3>More from the workshop</h3><p id="repoStatus">Loading public repositories from GitHub…</p></div>
+        <div id="repoList" class="repo-list"><span class="repo-loading">Fetching repositories<span class="loading-dots">...</span></span></div>
+        <a class="text-link" href="https://github.com/PradeepNath1?tab=repositories" target="_blank" rel="noreferrer">Browse all repositories ↗</a>
+      </div>
+    </section>
+
+    <section class="section-wrap section" id="lab">
+      <div class="section-heading reveal">
+        <span class="section-index">04 / LEARNING LAB</span>
+        <h2>Curiosity is the <em>engine.</em></h2>
+        <p>Areas I’m learning about and exploring through responsible, authorized practice.</p>
+      </div>
+      <div class="lab-grid">
+        <div class="lab-item reveal"><span class="lab-icon">⌘</span><div><h3>Linux & system administration</h3><p>Command-line workflows, system fundamentals and automation.</p></div><span class="lab-status">EXPLORING</span></div>
+        <div class="lab-item reveal"><span class="lab-icon">◎</span><div><h3>Cybersecurity fundamentals</h3><p>Defensive security, threat awareness and secure development.</p></div><span class="lab-status">LEARNING</span></div>
+        <div class="lab-item reveal"><span class="lab-icon">⌁</span><div><h3>Web application security</h3><p>Understanding common risks and safe testing in authorized labs.</p></div><span class="lab-status">LEARNING</span></div>
+        <div class="lab-item reveal"><span class="lab-icon">◈</span><div><h3>Geospatial technology</h3><p>Open mapping, spatial data and community-focused applications.</p></div><span class="lab-status">EXPLORING</span></div>
+      </div>
+    </section>
+
+    <section class="section-wrap section terminal-section" id="terminal">
+      <div class="section-heading reveal">
+        <span class="section-index">05 / INTERACTIVE CONSOLE</span>
+        <h2>Enter the <em>terminal.</em></h2>
+        <p>Try a command. This is a local portfolio interface, not a real system shell.</p>
+      </div>
+      <div class="terminal-window reveal">
+        <div class="terminal-titlebar"><div class="window-dots"><i></i><i></i><i></i></div><span>pradeep@portfolio: ~</span><button id="clearTerminal" type="button">CLEAR</button></div>
+        <div class="terminal-output" id="terminalOutput" aria-live="polite">
+          <p class="terminal-muted">PradeepOS Portfolio Console [Version 1.0]</p>
+          <p>Type <b>help</b> to see available commands.</p>
+        </div>
+        <form class="terminal-input-row" id="terminalForm">
+          <label for="terminalInput"><span>visitor@portfolio</span>:<span class="path">~</span>$</label>
+          <input id="terminalInput" autocomplete="off" spellcheck="false" placeholder="type a command..." />
+        </form>
+      </div>
+      <div class="command-hints"><button data-command="help">help</button><button data-command="about">about</button><button data-command="skills">skills</button><button data-command="projects">projects</button><button data-command="contact">contact</button><button data-command="date">date</button></div>
+    </section>
+
+    <section class="section-wrap contact-section" id="contact">
+      <div class="contact-panel reveal">
+        <div><span class="section-index">06 / ESTABLISH CONNECTION</span><h2>Have an idea?<br><em>Let’s build it.</em></h2><p>Open to meaningful collaboration, learning opportunities and conversations about technology.</p></div>
+        <div class="contact-actions">
+          <a class="btn btn-primary" href="mailto:pradeepnath.becomp81@fwu.edu.np">Send an email ↗</a>
+          <a class="btn btn-ghost" href="https://www.linkedin.com/in/pradeep-nath-437375316/" target="_blank" rel="noreferrer">Connect on LinkedIn ↗</a>
+          <a class="btn btn-ghost" href="https://github.com/PradeepNath1" target="_blank" rel="noreferrer">Follow on GitHub ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer section-wrap">
+    <a class="brand" href="#home"><span class="brand-mark">PN<span>_</span></span><span class="brand-name">PRADEEP<span>NATH</span></span></a>
+    <p>Designed with intent. Built with curiosity.</p>
+    <span>© <span id="year"></span> PRADEEP NATH <b>·</b> ALL SYSTEMS LEARNING</span>
+  </footer>
+  <button id="backToTop" class="back-to-top" aria-label="Back to top">↑</button>
+</body>
+</html>
