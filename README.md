@@ -47,22 +47,8 @@ I enjoy working with code, exploring Linux environments, developing web applicat
 
 ## `$ connect`
 
-\<p align="center">
-&#x20; \<a href="[https://github.com/PradeepNath1](https://github.com/PradeepNath1)">
-&#x20;   \<img src="[https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github](https://img.shields.io/badge/GitHub-181717?style=for-the-badge\&logo=github)" />
-&#x20; \</a>
-&#x20; \<a href="[https://www.linkedin.com/in/pradeep-nath-437375316/](https://www.linkedin.com/in/pradeep-nath-437375316/)">
-&#x20;   \<img src="[https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge\&logo=linkedin)" />
-&#x20; \</a>
-&#x20; \<a href="mailto\:pradeepnath.becomp81\@fwu.edu.np">
-&#x20;   \<img src="[https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white](https://img.shields.io/badge/Email-EA4335?style=for-the-badge\&logo=gmail\&logoColor=white)" />
-&#x20; \</a>
-\</p>
+\<p align="center">   \<a href="[https://github.com/PradeepNath1](https://github.com/PradeepNath1)">     \<img src="[https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github](https://img.shields.io/badge/GitHub-181717?style=for-the-badge\&logo=github)" />   \</a>   \<a href="[https://www.linkedin.com/in/pradeep-nath-437375316/](https://www.linkedin.com/in/pradeep-nath-437375316/)">     \<img src="[https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge\&logo=linkedin)" />   \</a>   \<a href="mailto\:pradeepnath.becomp81\@fwu.edu.np">     \<img src="[https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white](https://img.shields.io/badge/Email-EA4335?style=for-the-badge\&logo=gmail\&logoColor=white)" />   \</a> \</p>
 
-\<p align="center">
-&#x20; \<i>"Think critically. Build responsibly. Keep learning."\</i>
-\</p>
+\<p align="center">   \<i>"Think critically. Build responsibly. Keep learning."\</i> \</p>
 
-\<p align="center">
-&#x20; \<sub>Thanks for visiting my GitHub profile!\</sub>
-\</p>
+\<p align="center">   \<sub>Thanks for visiting my GitHub profile!\</sub> \</p>
