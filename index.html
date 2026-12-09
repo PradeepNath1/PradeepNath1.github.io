@@ -8,8 +8,10 @@
   <title>Pradeep Nath | Engineer & Developer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script defer src="script.js"></script>
 </head>
 <body>
@@ -27,6 +29,7 @@
       <a href="#about">About</a>
       <a href="#skills">Stack</a>
       <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
       <a href="#lab">Research</a>
       <a href="#contact">Contact</a>
       <a class="nav-terminal" href="#terminal"><span>⌘</span> Terminal</a>
@@ -57,15 +60,16 @@
       </div>
 
       <div class="hero-visual">
-        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <canvas id="engineeringScene" aria-label="Interactive 3D engineering visualization. Drag to rotate, use the scroll wheel to zoom, or use arrow keys and plus or minus." tabindex="0" role="application"></canvas>
+        <div class="scene-hint" aria-hidden="true">DRAG TO ROTATE · SCROLL TO ZOOM</div>
         <div class="core-card">
           <div class="core-top"><span>IDENTITY.NODE</span><span class="live-indicator">● ACTIVE</span></div>
           <div class="avatar-frame">
-            <div class="avatar-monogram">PN<span>_</span></div>
-            <div class="avatar-ring"></div>
+            <img class="avatar-photo" src="assets/pradeep-nath.jpeg" alt="Portrait of Pradeep Nath" width="300" height="360" />
+            <div class="avatar-ring" aria-hidden="true"></div>
           </div>
           <div class="core-name">Pradeep Nath</div>
-          <div class="core-role">COMPUTER ENGINEER · DEVELOPER</div>
+          <div class="core-role">COMPUTER ENGINEERING STUDENT</div>
           <div class="core-divider"></div>
           <div class="core-stats">
             <div><strong>01</strong><small>ENGINEERING</small></div>
@@ -125,24 +129,53 @@
       </div>
       <div class="project-grid">
         <article class="project-card project-feature reveal">
-          <div class="project-visual lims-visual"><div class="visual-top"><span>PROJECT_001</span><span>WEB APP</span></div><div class="lims-window"><div class="window-dots">● ● ●</div><div class="lims-title">LAB<span> / </span>MANAGEMENT</div><div class="lims-bars"><i></i><i></i><i></i><i></i></div><div class="lims-grid"><b></b><b></b><b></b><b></b></div></div><div class="visual-code">01 // LIMS SYSTEM</div></div>
-          <div class="project-info"><div class="project-type">HEALTH TECHNOLOGY / WEB</div><h3>Laboratory Information Management System</h3><p>A digital laboratory management project focused on organizing laboratory workflows and information.</p><div class="tag-list"><span>HTML</span><span>CSS</span><span>JavaScript</span></div><a href="https://github.com/PradeepNath1/LIMS" target="_blank" rel="noreferrer" class="text-link">View repository <span>↗</span></a></div>
+          <div class="project-visual"><img class="project-screenshot" src="assets/lims-dashboard-preview.svg" alt="Illustrative LIMS dashboard preview showing patient records and laboratory activity; not a live application screenshot." loading="lazy"><span class="screenshot-caption">INTERFACE PREVIEW · ILLUSTRATIVE</span></div>
+          <div class="project-info"><div class="project-type">HEALTH TECHNOLOGY / FULL STACK</div><h3>Laboratory Information Management System</h3><p>A laboratory management app with an Express API and SQLite database for patient, notice, staff and activity records.</p><div class="tag-list"><span>Node.js</span><span>Express</span><span>SQLite</span><span>JavaScript</span></div><a href="https://github.com/PradeepNath1/LIMS" target="_blank" rel="noreferrer" class="text-link">View repository <span>↗</span></a></div>
         </article>
         <article class="project-card reveal">
-          <div class="project-visual portfolio-visual"><div class="visual-top"><span>PROJECT_002</span><span>PORTFOLIO</span></div><div class="portfolio-screen"><div class="screen-sidebar"></div><div class="screen-content"><i></i><i></i><i></i><b></b></div></div><div class="visual-code">02 // PERSONAL WEB</div></div>
-          <div class="project-info"><div class="project-type">PERSONAL BRAND / WEB</div><h3>Developer Portfolio</h3><p>A home for my engineering journey, technical interests and selected work.</p><div class="tag-list"><span>HTML</span><span>CSS</span><span>JavaScript</span></div><a href="https://PradeepNath1.github.io" target="_blank" rel="noreferrer" class="text-link">Visit website <span>↗</span></a></div>
+          <div class="project-visual"><img class="project-screenshot" src="assets/portfolio-preview.svg" alt="Illustrative screenshot preview of the dark developer portfolio interface." loading="lazy"><span class="screenshot-caption">PORTFOLIO CAPTURE · DESIGN PREVIEW</span></div>
+          <div class="project-info"><div class="project-type">PERSONAL BRAND / WEB</div><h3>Developer Portfolio</h3><p>A home for my engineering journey, technical interests and selected work.</p><div class="tag-list"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Three.js</span></div><a href="https://PradeepNath1.github.io" target="_blank" rel="noreferrer" class="text-link">Visit website <span>↗</span></a></div>
         </article>
       </div>
       <div class="github-repos panel reveal">
-        <div><span class="panel-label">LIVE DATA / GITHUB API</span><h3>More from the workshop</h3><p id="repoStatus">Loading public repositories from GitHub…</p></div>
+        <div class="github-overview"><span class="panel-label">LIVE DATA / GITHUB API</span><h3>More from the workshop</h3><p id="repoStatus" role="status">Loading public GitHub profile…</p><div class="github-stats" aria-label="Live GitHub statistics"><div><strong id="githubRepos">—</strong><span>PUBLIC REPOS</span></div><div><strong id="githubStars">—</strong><span>STARS · LATEST 6 REPOS</span></div><div><strong id="githubFollowers">—</strong><span>FOLLOWERS</span></div></div></div>
         <div id="repoList" class="repo-list"><span class="repo-loading">Fetching repositories<span class="loading-dots">...</span></span></div>
-        <a class="text-link" href="https://github.com/PradeepNath1?tab=repositories" target="_blank" rel="noreferrer">Browse all repositories ↗</a>
+        <a class="text-link github-browse" href="https://github.com/PradeepNath1?tab=repositories" target="_blank" rel="noreferrer">Browse all repositories ↗</a>
+      </div>
+    </section>
+
+    <section class="section-wrap section" id="experience">
+      <div class="section-heading reveal">
+        <span class="section-index">04 / EXPERIENCE & EDUCATION</span>
+        <h2>Learning by <em>building.</em></h2>
+        <p>Academic and project milestones from my Computer Engineering journey.</p>
+      </div>
+      <div class="timeline">
+        <article class="timeline-item reveal">
+          <span class="timeline-marker" aria-hidden="true"></span>
+          <div class="timeline-meta"><span>EDUCATION</span><span>IN PROGRESS</span></div>
+          <h3>Computer Engineering</h3>
+          <p>Building a foundation in engineering, software development, databases and computer systems.</p>
+        </article>
+        <article class="timeline-item reveal">
+          <span class="timeline-marker" aria-hidden="true"></span>
+          <div class="timeline-meta"><span>PROJECT</span><span>FULL-STACK DEVELOPMENT</span></div>
+          <h3>Laboratory Information Management System</h3>
+          <p>Developed a laboratory management application with an Express API and SQLite-backed records.</p>
+          <a class="text-link" href="https://github.com/PradeepNath1/LIMS" target="_blank" rel="noreferrer">Explore the project ↗</a>
+        </article>
+        <article class="timeline-item reveal">
+          <span class="timeline-marker" aria-hidden="true"></span>
+          <div class="timeline-meta"><span>PROJECT</span><span>WEB DEVELOPMENT</span></div>
+          <h3>Personal Portfolio</h3>
+          <p>Designed a responsive portfolio to share my work, interests and ongoing learning.</p>
+        </article>
       </div>
     </section>
 
     <section class="section-wrap section" id="lab">
       <div class="section-heading reveal">
-        <span class="section-index">04 / LEARNING LAB</span>
+        <span class="section-index">05 / LEARNING LAB</span>
         <h2>Curiosity is the <em>engine.</em></h2>
         <p>Areas I’m learning about and exploring through responsible, authorized practice.</p>
       </div>
@@ -156,7 +189,7 @@
 
     <section class="section-wrap section terminal-section" id="terminal">
       <div class="section-heading reveal">
-        <span class="section-index">05 / INTERACTIVE CONSOLE</span>
+        <span class="section-index">06 / INTERACTIVE CONSOLE</span>
         <h2>Enter the <em>terminal.</em></h2>
         <p>Try a command. This is a local portfolio interface, not a real system shell.</p>
       </div>
@@ -168,18 +201,22 @@
         </div>
         <form class="terminal-input-row" id="terminalForm">
           <label for="terminalInput"><span>visitor@portfolio</span>:<span class="path">~</span>$</label>
-          <input id="terminalInput" autocomplete="off" spellcheck="false" placeholder="type a command..." />
+          <input id="terminalInput" autocomplete="off" spellcheck="false" aria-label="Terminal command input" placeholder="type a command..." />
         </form>
       </div>
-      <div class="command-hints"><button data-command="help">help</button><button data-command="about">about</button><button data-command="skills">skills</button><button data-command="projects">projects</button><button data-command="contact">contact</button><button data-command="date">date</button></div>
+      <div class="terminal-help"><span>↑ / ↓ to browse command history</span><span>Enter to run a command</span></div>
+      <div class="command-hints"><button data-command="help">help</button><button data-command="about">about</button><button data-command="skills">skills</button><button data-command="projects">projects</button><button data-command="contact">contact</button><button data-command="github">github</button><button data-command="cv">cv</button></div>
     </section>
 
     <section class="section-wrap contact-section" id="contact">
       <div class="contact-panel reveal">
-        <div><span class="section-index">06 / ESTABLISH CONNECTION</span><h2>Have an idea?<br><em>Let’s build it.</em></h2><p>Open to meaningful collaboration, learning opportunities and conversations about technology.</p></div>
+        <div><span class="section-index">07 / ESTABLISH CONNECTION</span><h2>Have an idea?<br><em>Let’s build it.</em></h2><p>Open to meaningful collaboration, learning opportunities and conversations about technology.</p></div>
         <div class="contact-actions">
+          <button class="btn btn-primary" id="downloadCv" type="button">Download CV <span>↓</span></button>
+          <p id="downloadStatus" class="download-status" role="status" aria-live="polite"></p>
           <a class="btn btn-primary" href="mailto:pradeepnath.becomp81@fwu.edu.np">Send an email ↗</a>
           <a class="btn btn-ghost" href="https://www.linkedin.com/in/pradeep-nath-437375316/" target="_blank" rel="noreferrer">Connect on LinkedIn ↗</a>
+          <a class="btn btn-ghost" href="https://orcid.org/0009-0007-9806-9506" target="_blank" rel="noreferrer">View ORCID ↗</a>
           <a class="btn btn-ghost" href="https://github.com/PradeepNath1" target="_blank" rel="noreferrer">Follow on GitHub ↗</a>
         </div>
       </div>
