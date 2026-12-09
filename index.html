@@ -1,239 +1,1526 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#09110d" />
-  <meta name="description" content="Pradeep Nath is a Computer Engineering student specializing in software development, web technologies, databases, Linux, and geospatial technology." />
-  <title>Pradeep Nath | Engineer & Developer</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07100c">
+  <meta name="description" content="Pradeep Nath — Computer Engineering student, software developer and technology enthusiast.">
+  <title>Pradeep Nath | Computer Engineer & Developer</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css" />
-  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script defer src="script.js"></script>
-</head>
-<body>
-  <a class="skip-link" href="#main-content">Skip to main content</a>
-  <canvas id="matrix" aria-hidden="true"></canvas>
-  <div class="scanlines" aria-hidden="true"></div>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <header class="topbar">
-    <a class="brand" href="#home" aria-label="Pradeep Nath home">
-      <span class="brand-mark">PN<span>_</span></span>
-      <span class="brand-name">PRADEEP<span>NATH</span></span>
-    </a>
-    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
-    <nav class="nav" id="nav">
+  <style>
+    :root {
+      --bg: #07100c;
+      --panel: #0b1711;
+      --panel-light: #102018;
+      --green: #63dfa0;
+      --green-bright: #83ffb8;
+      --text: #e9f1eb;
+      --muted: #9aa99f;
+      --border: rgba(141, 190, 159, .18);
+      --mono: "DM Mono", monospace;
+      --sans: "Manrope", sans-serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      overflow-x: hidden;
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    ::selection {
+      background: var(--green);
+      color: #06100a;
+    }
+
+    /* BACKGROUND */
+
+    #matrix {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: .13;
+      pointer-events: none;
+      z-index: -2;
+    }
+
+    .background-glow {
+      position: fixed;
+      width: 650px;
+      height: 650px;
+      border-radius: 50%;
+      background: rgba(33, 160, 91, .075);
+      filter: blur(130px);
+      top: -280px;
+      right: -180px;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .grid-background {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .12;
+      z-index: -1;
+      background-image:
+        linear-gradient(rgba(95, 200, 135, .08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(95, 200, 135, .08) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: linear-gradient(to bottom, black, transparent 85%);
+    }
+
+    /* NAVIGATION */
+
+    header {
+      height: 76px;
+      padding: 0 6%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      background: rgba(7, 16, 12, .88);
+      backdrop-filter: blur(16px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-family: var(--mono);
+      font-size: 17px;
+      font-weight: 500;
+      letter-spacing: -1px;
+    }
+
+    .logo span {
+      color: var(--green);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    nav a {
+      color: var(--muted);
+      font-size: 13px;
+      transition: .25s;
+    }
+
+    nav a:hover {
+      color: var(--green);
+    }
+
+    .nav-contact {
+      border: 1px solid rgba(99, 223, 160, .45);
+      padding: 9px 17px;
+      border-radius: 5px;
+      color: var(--green);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      color: var(--green);
+      border: 0;
+      font-size: 25px;
+      cursor: pointer;
+    }
+
+    /* GENERAL */
+
+    .container {
+      width: min(1440px, 88%);
+      margin: auto;
+    }
+
+    .mono {
+      font-family: var(--mono);
+    }
+
+    .section {
+      padding: 110px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-label {
+      font: 12px var(--mono);
+      color: var(--green);
+      letter-spacing: 3px;
+      margin-bottom: 13px;
+    }
+
+    .section-title {
+      font-size: clamp(30px, 4vw, 45px);
+      letter-spacing: -2px;
+      margin-bottom: 15px;
+    }
+
+    .section-description {
+      color: var(--muted);
+      max-width: 650px;
+      font-size: 14px;
+    }
+
+    /* HERO */
+
+    .hero {
+      min-height: 760px;
+      display: grid;
+      grid-template-columns: 1.35fr .85fr;
+      align-items: center;
+      gap: 65px;
+      padding-top: 75px;
+      padding-bottom: 80px;
+    }
+
+    .availability {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font: 11px var(--mono);
+      letter-spacing: 2px;
+      color: var(--green);
+      margin-bottom: 42px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--green);
+      border-radius: 50%;
+      box-shadow: 0 0 15px var(--green);
+      animation: pulse 1.8s infinite;
+    }
+
+    .availability-line {
+      width: 75px;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .hero-kicker {
+      font: 13px var(--mono);
+      letter-spacing: 3px;
+      color: #a8b7ae;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-size: clamp(55px, 7.2vw, 105px);
+      line-height: 1.12;
+      letter-spacing: -7px;
+      font-weight: 800;
+      margin-bottom: 27px;
+    }
+
+    .hero h1 span {
+      color: var(--green);
+    }
+
+    .cursor {
+      animation: blink 1s infinite;
+    }
+
+    .hero-role {
+      font: 500 15px var(--mono);
+      margin-bottom: 27px;
+    }
+
+    .hero-role span {
+      color: var(--green);
+    }
+
+    .hero-description {
+      color: var(--muted);
+      max-width: 700px;
+      font-size: 17px;
+      line-height: 2.1;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 15px;
+      margin-top: 37px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 16px 23px;
+      border-radius: 6px;
+      font: 13px var(--mono);
+      transition: .3s;
+      display: inline-flex;
+      gap: 15px;
+      align-items: center;
+      border: 1px solid var(--border);
+    }
+
+    .btn-primary {
+      color: #07120b;
+      background: var(--green);
+      border-color: var(--green);
+      font-weight: 600;
+    }
+
+    .btn-primary:hover {
+      background: var(--green-bright);
+      box-shadow: 0 0 30px rgba(99, 223, 160, .25);
+      transform: translateY(-3px);
+    }
+
+    .btn-secondary {
+      color: var(--green);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--green);
+      background: rgba(99, 223, 160, .07);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 25px;
+      margin-top: 52px;
+      color: var(--muted);
+      font: 11px var(--mono);
+    }
+
+    .hero-meta span strong {
+      color: var(--green);
+      margin-right: 7px;
+    }
+
+    /* IDENTITY CARD */
+
+    .identity-wrap {
+      position: relative;
+      max-width: 420px;
+      width: 100%;
+      margin: auto;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .identity-card {
+      background: rgba(12, 28, 19, .88);
+      border: 1px solid rgba(122, 184, 145, .35);
+      border-radius: 15px;
+      padding: 25px;
+      box-shadow: 0 25px 90px rgba(0, 0, 0, .25);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .identity-card::before {
+      content: "";
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: rgba(67, 204, 127, .10);
+      filter: blur(80px);
+      top: 70px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .card-top, .card-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font: 10px var(--mono);
+      letter-spacing: 2px;
+      color: var(--muted);
+      position: relative;
+    }
+
+    .active {
+      color: var(--green);
+    }
+
+    .portrait-area {
+      position: relative;
+      width: 205px;
+      height: 205px;
+      margin: 32px auto 27px;
+      display: grid;
+      place-items: center;
+    }
+
+    .portrait-ring {
+      position: absolute;
+      inset: 0;
+      border: 1px solid var(--green);
+      border-radius: 50%;
+      box-shadow: 0 0 25px rgba(99, 223, 160, .12);
+      animation: rotate 12s linear infinite;
+    }
+
+    .portrait-ring::before {
+      content: "";
+      position: absolute;
+      width: 35px;
+      height: 35px;
+      border-top: 2px solid var(--green);
+      border-radius: 50%;
+      top: 0;
+      left: 25px;
+    }
+
+    .portrait-ring.second {
+      inset: 12px;
+      border-color: rgba(99, 223, 160, .3);
+      animation-direction: reverse;
+      animation-duration: 18s;
+    }
+
+    .portrait {
+      width: 165px;
+      height: 165px;
+      object-fit: cover;
+      object-position: center 35%;
+      border-radius: 50%;
+      border: 3px solid rgba(99, 223, 160, .65);
+      position: relative;
+      z-index: 2;
+      background: var(--panel-light);
+      box-shadow: 0 0 35px rgba(99, 223, 160, .18);
+    }
+
+    .identity-name {
+      text-align: center;
+      font-size: 23px;
+      font-weight: 800;
+      position: relative;
+    }
+
+    .identity-role {
+      color: var(--green);
+      text-align: center;
+      font: 10px var(--mono);
+      letter-spacing: 1.5px;
+      margin-top: 7px;
+      position: relative;
+    }
+
+    .identity-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      margin: 25px 0;
+      padding: 24px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      position: relative;
+    }
+
+    .identity-stat {
+      text-align: center;
+    }
+
+    .identity-stat strong {
+      display: block;
+      color: var(--green);
+      font: 25px var(--mono);
+    }
+
+    .identity-stat small {
+      color: var(--muted);
+      font: 9px var(--mono);
+      letter-spacing: 1px;
+    }
+
+    .floating-tag {
+      position: absolute;
+      padding: 13px 16px;
+      background: #0d1b13;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: #c3d1c7;
+      font: 10px var(--mono);
+      letter-spacing: 1px;
+      z-index: 5;
+      white-space: nowrap;
+    }
+
+    .floating-tag span {
+      color: var(--green);
+      margin-right: 10px;
+    }
+
+    .tag-one {
+      top: 60px;
+      right: -100px;
+    }
+
+    .tag-two {
+      bottom: 50px;
+      left: -105px;
+    }
+
+    /* ABOUT */
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      margin-top: 45px;
+    }
+
+    .about-text {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 2;
+    }
+
+    .about-text p {
+      margin-bottom: 18px;
+    }
+
+    .about-highlight {
+      color: var(--green);
+    }
+
+    .terminal-box {
+      background: #080f0b;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      align-self: start;
+    }
+
+    .terminal-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font: 11px var(--mono);
+      color: var(--muted);
+    }
+
+    .terminal-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .terminal-dots i {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #45634e;
+    }
+
+    .terminal-body {
+      padding: 24px;
+      font: 12px/2.2 var(--mono);
+      color: #a5b5aa;
+    }
+
+    .terminal-body .command {
+      color: var(--green);
+    }
+
+    .terminal-body .output {
+      color: #d5e2d9;
+      padding-left: 15px;
+    }
+
+    /* SKILLS */
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 45px;
+    }
+
+    .skill-card {
+      padding: 27px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: rgba(13, 26, 18, .7);
+      transition: .3s;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(99, 223, 160, .6);
+      background: var(--panel-light);
+    }
+
+    .skill-icon {
+      color: var(--green);
+      font-size: 25px;
+      margin-bottom: 15px;
+    }
+
+    .skill-card h3 {
+      font-size: 16px;
+      margin-bottom: 12px;
+    }
+
+    .skill-card p {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.9;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 20px;
+    }
+
+    .skill-tags span {
+      border: 1px solid var(--border);
+      padding: 5px 9px;
+      border-radius: 4px;
+      color: #b6c9bc;
+      font: 10px var(--mono);
+    }
+
+    /* PROJECTS */
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin-top: 45px;
+    }
+
+    .project-card {
+      background: rgba(12, 25, 17, .8);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 28px;
+      transition: .3s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--green);
+    }
+
+    .project-number {
+      font: 12px var(--mono);
+      color: var(--green);
+      margin-bottom: 25px;
+    }
+
+    .project-card h3 {
+      font-size: 22px;
+      margin-bottom: 12px;
+    }
+
+    .project-card p {
+      font-size: 14px;
+      color: var(--muted);
+      min-height: 75px;
+    }
+
+    .project-link {
+      display: inline-block;
+      margin-top: 25px;
+      color: var(--green);
+      font: 12px var(--mono);
+    }
+
+    .project-link:hover {
+      color: var(--green-bright);
+    }
+
+    /* TERMINAL INTERACTION */
+
+    .interactive-terminal {
+      max-width: 800px;
+      margin-top: 45px;
+    }
+
+    .terminal-screen {
+      background: #050b07;
+      border: 1px solid rgba(99, 223, 160, .3);
+      padding: 25px;
+      border-radius: 9px 9px 0 0;
+      min-height: 200px;
+      max-height: 330px;
+      overflow-y: auto;
+      font: 12px/2 var(--mono);
+    }
+
+    .terminal-line {
+      color: var(--green);
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .terminal-response {
+      color: #bdc9bf;
+      white-space: pre-wrap;
+      margin-bottom: 10px;
+    }
+
+    .terminal-input-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #0c1710;
+      border: 1px solid rgba(99, 223, 160, .3);
+      padding: 15px 20px;
+      border-radius: 0 0 9px 9px;
+    }
+
+    .terminal-input-row label {
+      color: var(--green);
+      font: 12px var(--mono);
+    }
+
+    .terminal-input-row input {
+      background: transparent;
+      border: none;
+      outline: none;
+      color: white;
+      font: 12px var(--mono);
+      flex: 1;
+      min-width: 0;
+    }
+
+    /* CONTACT */
+
+    .contact-panel {
+      margin-top: 45px;
+      padding: 40px;
+      border: 1px solid rgba(99, 223, 160, .3);
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(20, 59, 35, .45), rgba(9, 19, 12, .8));
+    }
+
+    .contact-panel h3 {
+      font-size: 27px;
+      margin-bottom: 12px;
+    }
+
+    .contact-panel p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 25px;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    footer {
+      padding: 30px 6%;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font: 11px var(--mono);
+    }
+
+    footer span {
+      color: var(--green);
+    }
+
+    /* ANIMATIONS */
+
+    @keyframes pulse {
+      50% { opacity: .4; box-shadow: 0 0 4px var(--green); }
+    }
+
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+    @keyframes rotate {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(25px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width: 1000px) {
+      .hero {
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+      }
+
+      .hero h1 {
+        font-size: 65px;
+        letter-spacing: -4px;
+      }
+
+      .tag-one { right: -20px; }
+      .tag-two { left: -20px; }
+    }
+
+    @media(max-width: 760px) {
+      header { height: 68px; }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      nav {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        width: 100%;
+        padding: 25px 6%;
+        background: #0a160e;
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 22px;
+      }
+
+      nav.open { display: flex; }
+
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 65px;
+        gap: 75px;
+      }
+
+      .hero h1 {
+        font-size: clamp(55px, 12vw, 85px);
+      }
+
+      .hero-description { font-size: 15px; }
+
+      .identity-wrap {
+        max-width: 380px;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section { padding: 75px 0; }
+
+      .tag-one { right: -5px; }
+      .tag-two { left: -5px; }
+    }
+
+    @media(max-width: 480px) {
+      .container { width: 90%; }
+
+      .hero h1 {
+        font-size: 52px;
+        letter-spacing: -3px;
+      }
+
+      .hero-meta {
+        gap: 12px;
+      }
+
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .identity-card { padding: 20px; }
+
+      .portrait-area {
+        width: 180px;
+        height: 180px;
+      }
+
+      .portrait {
+        width: 145px;
+        height: 145px;
+      }
+
+      .floating-tag {
+        font-size: 8px;
+        padding: 9px;
+      }
+
+      .contact-panel { padding: 25px; }
+    }
+
+    @media(prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <canvas id="matrix" aria-hidden="true"></canvas>
+  <div class="background-glow"></div>
+  <div class="grid-background"></div>
+
+  <!-- NAVIGATION -->
+
+  <header>
+    <a class="logo" href="#home">PRADEEP<span>.DEV</span></a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+      ☰
+    </button>
+
+    <nav id="navigation">
+      <a href="#home">Home</a>
       <a href="#about">About</a>
-      <a href="#skills">Stack</a>
+      <a href="#skills">Skills</a>
       <a href="#projects">Projects</a>
-      <a href="#experience">Experience</a>
-      <a href="#lab">Research</a>
-      <a href="#contact">Contact</a>
-      <a class="nav-terminal" href="#terminal"><span>⌘</span> Terminal</a>
+      <a href="#terminal">Terminal</a>
+      <a href="#contact" class="nav-contact">Let's Connect ↗</a>
     </nav>
   </header>
 
-  <main id="main-content">
-    <section class="hero section-wrap" id="home">
-      <div class="hero-copy">
-        <div class="eyebrow"><span class="pulse"></span> OPEN TO COLLABORATION <span class="eyebrow-line"></span> NEPAL</div>
-        <p class="hero-kicker">COMPUTER ENGINEERING · SOFTWARE DEVELOPMENT</p>
-        <h1>Pradeep <span>Nath</span><i class="cursor">_</i></h1>
-        <div class="role-line"><span class="prompt">I build with purpose.</span> <span id="typedRole">Computer Engineering Student</span></div>
+  <main>
+
+    <!-- HERO SECTION -->
+
+    <section class="hero container" id="home">
+
+      <div class="hero-content">
+
+        <div class="availability">
+          <span class="status-dot"></span>
+          OPEN TO COLLABORATION
+          <span class="availability-line"></span>
+          NEPAL
+        </div>
+
+        <div class="hero-kicker">
+          COMPUTER ENGINEERING · SOFTWARE DEVELOPMENT
+        </div>
+
+        <h1>Pradeep <span>Nath</span><span class="cursor">_</span></h1>
+
+        <div class="hero-role">
+          <span>I build with purpose.</span> Computer Engineering Student
+        </div>
+
         <p class="hero-description">
-          Computer Engineering student with interests in full-stack development,
-          Linux, databases, open source and geospatial technology. I turn practical
-          ideas into reliable, well-documented software.
+          Computer Engineering student with interests in full-stack
+          development, Linux, databases, open source and geospatial
+          technology. I turn practical ideas into reliable,
+          well-documented software.
         </p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#projects">Explore projects <span>↗</span></a>
-          <a class="btn btn-ghost" href="https://github.com/PradeepNath1" target="_blank" rel="noreferrer">GitHub profile <span>↗</span></a>
+
+        <div class="hero-buttons">
+          <a href="#projects" class="btn btn-primary">
+            Explore projects <span>↗</span>
+          </a>
+
+          <a href="https://github.com/PradeepNath1"
+             target="_blank" rel="noopener noreferrer"
+             class="btn btn-secondary">
+            GitHub profile ↗
+          </a>
         </div>
+
         <div class="hero-meta">
-          <span><b class="meta-dot"></b> Building & learning</span>
-          <span><b>01</b> Computer Engineering</span>
-          <span><b>NP</b> Nepal</span>
+          <span><strong>●</strong> Building & Learning</span>
+          <span><strong>01</strong> Computer Engineering</span>
+          <span><strong>NP</strong> Nepal</span>
         </div>
+
       </div>
 
-      <div class="hero-visual">
-        <canvas id="engineeringScene" aria-label="Interactive 3D engineering visualization. Drag to rotate, use the scroll wheel to zoom, or use arrow keys and plus or minus." tabindex="0" role="application"></canvas>
-        <div class="scene-hint" aria-hidden="true">DRAG TO ROTATE · SCROLL TO ZOOM</div>
-        <div class="core-card">
-          <div class="core-top"><span>IDENTITY.NODE</span><span class="live-indicator">● ACTIVE</span></div>
-          <div class="avatar-frame">
-           <div class="identity-image">
-    <img
-        src="https://github.com/PradeepNath1.png"
-        alt="Portrait of Pradeep Nath"
-        class="profile-photo"
-    >
-</div>
-            <div class="avatar-ring" aria-hidden="true"></div>
+      <!-- IDENTITY CARD -->
+
+      <div class="identity-wrap">
+
+        <div class="floating-tag tag-one">
+          <span>01</span> SYSTEMS THINKING
+        </div>
+
+        <div class="identity-card">
+
+          <div class="card-top">
+            <span>IDENTITY.NODE</span>
+            <span class="active">● ACTIVE</span>
           </div>
-          <div class="core-name">Pradeep Nath</div>
-          <div class="core-role">COMPUTER ENGINEERING STUDENT</div>
-          <div class="core-divider"></div>
-          <div class="core-stats">
-            <div><strong>01</strong><small>ENGINEERING</small></div>
-            <div><strong>∞</strong><small>CURIOSITY</small></div>
-            <div><strong>24/7</strong><small>LEARNING</small></div>
+
+          <div class="portrait-area">
+
+            <div class="portrait-ring"></div>
+            <div class="portrait-ring second"></div>
+
+            <!-- YOUR ACTUAL GITHUB PROFILE IMAGE -->
+
+            <img
+              class="portrait"
+              src="https://github.com/PradeepNath1.png"
+              alt="Portrait of Pradeep Nath"
+              onerror="this.onerror=null;this.src='assets/profile.jpg';"
+            >
+
           </div>
-          <div class="core-footer"><span>SECURE CONNECTION</span><span>●●●</span></div>
+
+          <h2 class="identity-name">Pradeep Nath</h2>
+
+          <div class="identity-role">
+            COMPUTER ENGINEERING STUDENT
+          </div>
+
+          <div class="identity-stats">
+            <div class="identity-stat">
+              <strong>01</strong>
+              <small>ENGINEERING</small>
+            </div>
+
+            <div class="identity-stat">
+              <strong>∞</strong>
+              <small>CURIOSITY</small>
+            </div>
+
+            <div class="identity-stat">
+              <strong>24/7</strong>
+              <small>LEARNING</small>
+            </div>
+          </div>
+
+          <div class="card-bottom">
+            <span>SECURE CONNECTION</span>
+            <span class="active">●●●</span>
+          </div>
+
         </div>
-        <div class="float-tag tag-top"><span>01</span> SYSTEMS THINKING</div>
-        <div class="float-tag tag-bottom"><span>02</span> BUILD / TEST / IMPROVE</div>
-      </div>
-      <a class="scroll-cue" href="#about"><span></span> SCROLL TO EXPLORE</a>
-    </section>
 
-    <section class="section-wrap section" id="about">
-      <div class="section-heading reveal">
-        <span class="section-index">01 / PROFILE</span>
-        <h2>Beyond the <em>keyboard.</em></h2>
-        <p>A developer mindset grounded in engineering fundamentals.</p>
-      </div>
-      <div class="about-grid">
-        <article class="panel about-panel reveal">
-          <div class="panel-label"><span class="panel-icon">⌁</span> ABOUT.MD</div>
-          <p class="about-lead">I’m a Computer Engineering student who enjoys turning complex ideas into useful, well-structured applications.</p>
-          <p>My interests span full-stack development, database systems, Linux, open-source collaboration and geospatial technologies. I value clear documentation, thoughtful interfaces and solutions that solve real problems.</p>
-          <p>I’m continuously strengthening my technical foundations through coursework, practical projects and experimentation.</p>
-          <div class="quote-line">“Think critically. Build responsibly. Keep learning.”</div>
-        </article>
-        <div class="principles reveal">
-          <div class="principle"><span class="principle-number">A</span><div><h3>Engineering first</h3><p>Understand the problem before choosing the technology.</p></div></div>
-          <div class="principle"><span class="principle-number">B</span><div><h3>Security aware</h3><p>Learn secure development and responsible security practices.</p></div></div>
-          <div class="principle"><span class="principle-number">C</span><div><h3>Open collaboration</h3><p>Share knowledge, document work and contribute meaningfully.</p></div></div>
+        <div class="floating-tag tag-two">
+          <span>02</span> BUILD / TEST / IMPROVE
         </div>
+
       </div>
     </section>
 
-    <section class="section-wrap section" id="skills">
-      <div class="section-heading reveal">
-        <span class="section-index">02 / TOOLKIT</span>
-        <h2>Tools of the <em>trade.</em></h2>
-        <p>A growing toolkit — technologies I work with or am exploring.</p>
-      </div>
-      <div class="skills-grid">
-        <article class="skill-card reveal"><div class="skill-card-head"><span>01</span><span>01 / CODE</span></div><div class="skill-symbol">&lt;/&gt;</div><h3>Programming</h3><p>C · C++ · Java · Python · JavaScript</p><div class="skill-bar"><i style="width:78%"></i></div></article>
-        <article class="skill-card reveal"><div class="skill-card-head"><span>02</span><span>02 / WEB</span></div><div class="skill-symbol">◫</div><h3>Web development</h3><p>HTML · CSS · JavaScript · Responsive UI</p><div class="skill-bar"><i style="width:74%"></i></div></article>
-        <article class="skill-card reveal"><div class="skill-card-head"><span>03</span><span>03 / DATA</span></div><div class="skill-symbol">▤</div><h3>Databases</h3><p>MySQL · SQL · Data modelling</p><div class="skill-bar"><i style="width:68%"></i></div></article>
-        <article class="skill-card reveal"><div class="skill-card-head"><span>04</span><span>04 / SYSTEMS</span></div><div class="skill-symbol">⌘</div><h3>Systems & tools</h3><p>Linux · Ubuntu · Git · GitHub · VS Code</p><div class="skill-bar"><i style="width:72%"></i></div></article>
-      </div>
-      <p class="skills-note"><span>NOTE //</span> Progress bars are visual design elements, not measured proficiency scores.</p>
-    </section>
+    <!-- ABOUT -->
 
-    <section class="section-wrap section" id="projects">
-      <div class="section-heading reveal">
-        <span class="section-index">03 / SELECTED WORK</span>
-        <h2>Built to solve <em>problems.</em></h2>
-        <p>A selection of projects and engineering work. Explore the repositories for current details.</p>
-      </div>
-      <div class="project-grid">
-        <article class="project-card project-feature reveal">
-          <div class="project-visual"><img class="project-screenshot" src="assets/lims-dashboard-preview.svg" alt="Illustrative LIMS dashboard preview showing patient records and laboratory activity; not a live application screenshot." loading="lazy"><span class="screenshot-caption">INTERFACE PREVIEW · ILLUSTRATIVE</span></div>
-          <div class="project-info"><div class="project-type">HEALTH TECHNOLOGY / FULL STACK</div><h3>Laboratory Information Management System</h3><p>A laboratory management app with an Express API and SQLite database for patient, notice, staff and activity records.</p><div class="tag-list"><span>Node.js</span><span>Express</span><span>SQLite</span><span>JavaScript</span></div><a href="https://github.com/PradeepNath1/LIMS" target="_blank" rel="noreferrer" class="text-link">View repository <span>↗</span></a></div>
-        </article>
-        <article class="project-card reveal">
-          <div class="project-visual"><img class="project-screenshot" src="assets/portfolio-preview.svg" alt="Illustrative screenshot preview of the dark developer portfolio interface." loading="lazy"><span class="screenshot-caption">PORTFOLIO CAPTURE · DESIGN PREVIEW</span></div>
-          <div class="project-info"><div class="project-type">PERSONAL BRAND / WEB</div><h3>Developer Portfolio</h3><p>A home for my engineering journey, technical interests and selected work.</p><div class="tag-list"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Three.js</span></div><a href="https://PradeepNath1.github.io" target="_blank" rel="noreferrer" class="text-link">Visit website <span>↗</span></a></div>
-        </article>
-      </div>
-      <div class="github-repos panel reveal">
-        <div class="github-overview"><span class="panel-label">LIVE DATA / GITHUB API</span><h3>More from the workshop</h3><p id="repoStatus" role="status">Loading public GitHub profile…</p><div class="github-stats" aria-label="Live GitHub statistics"><div><strong id="githubRepos">—</strong><span>PUBLIC REPOS</span></div><div><strong id="githubStars">—</strong><span>STARS · LATEST 6 REPOS</span></div><div><strong id="githubFollowers">—</strong><span>FOLLOWERS</span></div></div></div>
-        <div id="repoList" class="repo-list"><span class="repo-loading">Fetching repositories<span class="loading-dots">...</span></span></div>
-        <a class="text-link github-browse" href="https://github.com/PradeepNath1?tab=repositories" target="_blank" rel="noreferrer">Browse all repositories ↗</a>
-      </div>
-    </section>
+    <section class="section" id="about">
+      <div class="container reveal">
 
-    <section class="section-wrap section" id="experience">
-      <div class="section-heading reveal">
-        <span class="section-index">04 / EXPERIENCE & EDUCATION</span>
-        <h2>Learning by <em>building.</em></h2>
-        <p>Academic and project milestones from my Computer Engineering journey.</p>
-      </div>
-      <div class="timeline">
-        <article class="timeline-item reveal">
-          <span class="timeline-marker" aria-hidden="true"></span>
-          <div class="timeline-meta"><span>EDUCATION</span><span>IN PROGRESS</span></div>
-          <h3>Computer Engineering</h3>
-          <p>Building a foundation in engineering, software development, databases and computer systems.</p>
-        </article>
-        <article class="timeline-item reveal">
-          <span class="timeline-marker" aria-hidden="true"></span>
-          <div class="timeline-meta"><span>PROJECT</span><span>FULL-STACK DEVELOPMENT</span></div>
-          <h3>Laboratory Information Management System</h3>
-          <p>Developed a laboratory management application with an Express API and SQLite-backed records.</p>
-          <a class="text-link" href="https://github.com/PradeepNath1/LIMS" target="_blank" rel="noreferrer">Explore the project ↗</a>
-        </article>
-        <article class="timeline-item reveal">
-          <span class="timeline-marker" aria-hidden="true"></span>
-          <div class="timeline-meta"><span>PROJECT</span><span>WEB DEVELOPMENT</span></div>
-          <h3>Personal Portfolio</h3>
-          <p>Designed a responsive portfolio to share my work, interests and ongoing learning.</p>
-        </article>
-      </div>
-    </section>
+        <div class="section-label">01 / ABOUT ME</div>
+        <h2 class="section-title">Beyond the code.</h2>
 
-    <section class="section-wrap section" id="lab">
-      <div class="section-heading reveal">
-        <span class="section-index">05 / LEARNING LAB</span>
-        <h2>Curiosity is the <em>engine.</em></h2>
-        <p>Areas I’m learning about and exploring through responsible, authorized practice.</p>
-      </div>
-      <div class="lab-grid">
-        <div class="lab-item reveal"><span class="lab-icon">⌘</span><div><h3>Linux & system administration</h3><p>Command-line workflows, system fundamentals and automation.</p></div><span class="lab-status">EXPLORING</span></div>
-        <div class="lab-item reveal"><span class="lab-icon">◎</span><div><h3>Cybersecurity fundamentals</h3><p>Defensive security, threat awareness and secure development.</p></div><span class="lab-status">LEARNING</span></div>
-        <div class="lab-item reveal"><span class="lab-icon">⌁</span><div><h3>Web application security</h3><p>Understanding common risks and safe testing in authorized labs.</p></div><span class="lab-status">LEARNING</span></div>
-        <div class="lab-item reveal"><span class="lab-icon">◈</span><div><h3>Geospatial technology</h3><p>Open mapping, spatial data and community-focused applications.</p></div><span class="lab-status">EXPLORING</span></div>
-      </div>
-    </section>
+        <p class="section-description">
+          Engineering is not only about writing code.
+          It is about understanding problems and designing useful solutions.
+        </p>
 
-    <section class="section-wrap section terminal-section" id="terminal">
-      <div class="section-heading reveal">
-        <span class="section-index">06 / INTERACTIVE CONSOLE</span>
-        <h2>Enter the <em>terminal.</em></h2>
-        <p>Try a command. This is a local portfolio interface, not a real system shell.</p>
-      </div>
-      <div class="terminal-window reveal">
-        <div class="terminal-titlebar"><div class="window-dots"><i></i><i></i><i></i></div><span>pradeep@portfolio: ~</span><button id="clearTerminal" type="button">CLEAR</button></div>
-        <div class="terminal-output" id="terminalOutput" aria-live="polite">
-          <p class="terminal-muted">PradeepOS Portfolio Console [Version 1.0]</p>
-          <p>Type <b>help</b> to see available commands.</p>
-        </div>
-        <form class="terminal-input-row" id="terminalForm">
-          <label for="terminalInput"><span>visitor@portfolio</span>:<span class="path">~</span>$</label>
-          <input id="terminalInput" autocomplete="off" spellcheck="false" aria-label="Terminal command input" placeholder="type a command..." />
-        </form>
-      </div>
-      <div class="terminal-help"><span>↑ / ↓ to browse command history</span><span>Enter to run a command</span></div>
-      <div class="command-hints"><button data-command="help">help</button><button data-command="about">about</button><button data-command="skills">skills</button><button data-command="projects">projects</button><button data-command="contact">contact</button><button data-command="github">github</button><button data-command="cv">cv</button></div>
-    </section>
+        <div class="about-grid">
 
-    <section class="section-wrap contact-section" id="contact">
-      <div class="contact-panel reveal">
-        <div><span class="section-index">07 / ESTABLISH CONNECTION</span><h2>Have an idea?<br><em>Let’s build it.</em></h2><p>Open to meaningful collaboration, learning opportunities and conversations about technology.</p></div>
-        <div class="contact-actions">
-          <button class="btn btn-primary" id="downloadCv" type="button">Download CV <span>↓</span></button>
-          <p id="downloadStatus" class="download-status" role="status" aria-live="polite"></p>
-          <a class="btn btn-primary" href="mailto:pradeepnath.becomp81@fwu.edu.np">Send an email ↗</a>
-          <a class="btn btn-ghost" href="https://www.linkedin.com/in/pradeep-nath-437375316/" target="_blank" rel="noreferrer">Connect on LinkedIn ↗</a>
-          <a class="btn btn-ghost" href="https://orcid.org/0009-0007-9806-9506" target="_blank" rel="noreferrer">View ORCID ↗</a>
-          <a class="btn btn-ghost" href="https://github.com/PradeepNath1" target="_blank" rel="noreferrer">Follow on GitHub ↗</a>
+          <div class="about-text">
+            <p>
+              I'm <span class="about-highlight">Pradeep Nath</span>,
+              a Computer Engineering student interested in software
+              development, technology and practical engineering.
+            </p>
+
+            <p>
+              My interests include web application development,
+              database management, Linux environments, cybersecurity
+              fundamentals and open-source technologies.
+            </p>
+
+            <p>
+              I enjoy learning through experimentation, developing
+              projects and continuously improving my technical skills.
+            </p>
+
+            <p class="about-highlight mono">
+              // Think critically. Build responsibly. Keep learning.
+            </p>
+          </div>
+
+          <div class="terminal-box">
+
+            <div class="terminal-header">
+              <span>pradeep@developer:~</span>
+              <div class="terminal-dots">
+                <i></i><i></i><i></i>
+              </div>
+            </div>
+
+            <div class="terminal-body">
+              <div class="command">$ whoami</div>
+              <div class="output">Pradeep Nath</div>
+
+              <div class="command">$ education</div>
+              <div class="output">Computer Engineering</div>
+
+              <div class="command">$ environment</div>
+              <div class="output">Linux / Ubuntu</div>
+
+              <div class="command">$ interests</div>
+              <div class="output">Software · Open Source · Technology</div>
+
+              <div class="command">$ status</div>
+              <div class="output">Learning and building new projects...</div>
+            </div>
+
+          </div>
+
         </div>
       </div>
     </section>
+
+    <!-- SKILLS -->
+
+    <section class="section" id="skills">
+      <div class="container reveal">
+
+        <div class="section-label">02 / TECHNOLOGY</div>
+        <h2 class="section-title">Technical interests.</h2>
+
+        <p class="section-description">
+          Technologies and tools I work with or am exploring.
+          Proficiency develops through practical experience.
+        </p>
+
+        <div class="skills-grid">
+
+          <article class="skill-card">
+            <div class="skill-icon">&lt;/&gt;</div>
+            <h3>Programming</h3>
+            <p>Programming fundamentals and problem-solving.</p>
+            <div class="skill-tags">
+              <span>C</span>
+              <span>C++</span>
+              <span>Java</span>
+              <span>Python</span>
+              <span>JavaScript</span>
+            </div>
+          </article>
+
+          <article class="skill-card">
+            <div class="skill-icon">◈</div>
+            <h3>Web Development</h3>
+            <p>Building responsive and interactive web interfaces.</p>
+            <div class="skill-tags">
+              <span>HTML</span>
+              <span>CSS</span>
+              <span>JavaScript</span>
+            </div>
+          </article>
+
+          <article class="skill-card">
+            <div class="skill-icon">▤</div>
+            <h3>Database Systems</h3>
+            <p>Database concepts, SQL and information management.</p>
+            <div class="skill-tags">
+              <span>MySQL</span>
+              <span>SQL</span>
+              <span>Database Design</span>
+            </div>
+          </article>
+
+          <article class="skill-card">
+            <div class="skill-icon">⌘</div>
+            <h3>Linux & Systems</h3>
+            <p>Exploring Linux environments and system administration.</p>
+            <div class="skill-tags">
+              <span>Ubuntu</span>
+              <span>Linux</span>
+              <span>Terminal</span>
+            </div>
+          </article>
+
+          <article class="skill-card">
+            <div class="skill-icon">⬡</div>
+            <h3>Development Tools</h3>
+            <p>Version control and software development environments.</p>
+            <div class="skill-tags">
+              <span>Git</span>
+              <span>GitHub</span>
+              <span>VS Code</span>
+            </div>
+          </article>
+
+          <article class="skill-card">
+            <div class="skill-icon">⌖</div>
+            <h3>Technology Exploration</h3>
+            <p>Learning about modern technologies and responsible security.</p>
+            <div class="skill-tags">
+              <span>Open Source</span>
+              <span>GIS</span>
+              <span>Cybersecurity</span>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+
+    <section class="section" id="projects">
+      <div class="container reveal">
+
+        <div class="section-label">03 / SELECTED WORK</div>
+        <h2 class="section-title">Things I've built.</h2>
+
+        <p class="section-description">
+          Selected engineering and development projects.
+        </p>
+
+        <div class="projects-grid">
+
+          <article class="project-card">
+            <div class="project-number">PROJECT_001 / WEB APPLICATION</div>
+            <h3>Laboratory Information Management System</h3>
+            <p>
+              A laboratory management project focused on digital
+              information organization, laboratory workflows and
+              user-friendly interfaces.
+            </p>
+            <a href="https://github.com/PradeepNath1/LIMS"
+               target="_blank" rel="noopener noreferrer"
+               class="project-link">
+              VIEW REPOSITORY ↗
+            </a>
+          </article>
+
+          <article class="project-card">
+            <div class="project-number">PROJECT_002 / PERSONAL WEBSITE</div>
+            <h3>Developer Portfolio</h3>
+            <p>
+              A personal portfolio featuring an animated interface,
+              responsive design, interactive terminal and
+              professional project showcase.
+            </p>
+            <a href="https://github.com/PradeepNath1/PradeepNath1.github.io"
+               target="_blank" rel="noopener noreferrer"
+               class="project-link">
+              VIEW REPOSITORY ↗
+            </a>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE TERMINAL -->
+
+    <section class="section" id="terminal">
+      <div class="container reveal">
+
+        <div class="section-label">04 / INTERACTIVE ENVIRONMENT</div>
+        <h2 class="section-title">Explore the terminal.</h2>
+
+        <p class="section-description">
+          Try the available portfolio commands.
+        </p>
+
+        <div class="interactive-terminal">
+
+          <div class="terminal-header">
+            <span>visitor@pradeep-portfolio:~</span>
+            <span class="active">● ONLINE</span>
+          </div>
+
+          <div class="terminal-screen" id="terminalOutput" aria-live="polite">
+            <div class="terminal-line">Welcome to PradeepNath1 Portfolio Terminal.</div>
+            <div class="terminal-response">This is a simulated portfolio terminal. Type 'help' to see commands.</div>
+          </div>
+
+          <form class="terminal-input-row" id="terminalForm">
+            <label for="terminalInput">visitor@portfolio:~$</label>
+            <input id="terminalInput" type="text"
+                   placeholder="Type help..."
+                   autocomplete="off">
+          </form>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+
+    <section class="section" id="contact">
+      <div class="container reveal">
+
+        <div class="section-label">05 / ESTABLISH CONNECTION</div>
+        <h2 class="section-title">Let's build something.</h2>
+
+        <p class="section-description">
+          Interested in technology, collaboration, engineering
+          projects and meaningful ideas.
+        </p>
+
+        <div class="contact-panel">
+          <h3>Have a project in mind?</h3>
+          <p>
+            Feel free to connect with me through GitHub,
+            LinkedIn or email.
+          </p>
+
+          <div class="contact-links">
+
+            <a class="btn btn-primary"
+               href="mailto:pradeepnath.becomp81@fwu.edu.np">
+              Send an email ↗
+            </a>
+
+            <a class="btn btn-secondary"
+               href="https://github.com/PradeepNath1"
+               target="_blank" rel="noopener noreferrer">
+              GitHub ↗
+            </a>
+
+            <a class="btn btn-secondary"
+               href="https://www.linkedin.com/in/pradeep-nath-437375316/"
+               target="_blank" rel="noopener noreferrer">
+              LinkedIn ↗
+            </a>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
   </main>
 
-  <footer class="footer section-wrap">
-    <a class="brand" href="#home"><span class="brand-mark">PN<span>_</span></span><span class="brand-name">PRADEEP<span>NATH</span></span></a>
-    <p>Designed with intent. Built with curiosity.</p>
-    <span>© <span id="year"></span> PRADEEP NATH <b>·</b> ALL SYSTEMS LEARNING</span>
+  <!-- FOOTER -->
+
+  <footer>
+    <div>© <span id="year"></span> Pradeep Nath. All rights reserved.</div>
+    <div>DESIGNED WITH <span>♥</span> AND CODE</div>
+    <div><span>●</span> BUILD / TEST / IMPROVE</div>
   </footer>
-  <button id="backToTop" class="back-to-top" aria-label="Back to top">↑</button>
+
+  <script>
+    // MOBILE NAVIGATION
+
+    const menuToggle = document.getElementById("menuToggle");
+    const navigation = document.getElementById("navigation");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navigation.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.textContent = isOpen ? "✕" : "☰";
+    });
+
+    document.querySelectorAll("#navigation a").forEach(link => {
+      link.addEventListener("click", () => {
+        navigation.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.textContent = "☰";
+      });
+    });
+
+    // FOOTER YEAR
+
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+
+    // SCROLL REVEAL
+
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll(".reveal").forEach(element => {
+      revealObserver.observe(element);
+    });
+
+    // INTERACTIVE PORTFOLIO TERMINAL
+
+    const terminalForm = document.getElementById("terminalForm");
+    const terminalInput = document.getElementById("terminalInput");
+    const terminalOutput = document.getElementById("terminalOutput");
+
+    const commands = {
+      help: "Available commands: help, about, skills, projects, github, contact, clear",
+
+      about: "Pradeep Nath | Computer Engineering Student | Software Development and Technology Enthusiast.",
+
+      skills: "Programming: C, C++, Java, Python, JavaScript\nWeb: HTML, CSS, JavaScript\nDatabase: MySQL\nTools: Git, GitHub, Linux, Ubuntu, VS Code.",
+
+      projects: "Featured projects:\n1. Laboratory Information Management System\n2. Personal Developer Portfolio\nVisit the Projects section for details.",
+
+      github: "GitHub: https://github.com/PradeepNath1",
+
+      contact: "Email: pradeepnath.becomp81@fwu.edu.np\nLinkedIn: linkedin.com/in/pradeep-nath-437375316/"
+    };
+
+    function addTerminalLine(className, content) {
+      const line = document.createElement("div");
+      line.className = className;
+      line.textContent = content;
+      terminalOutput.appendChild(line);
+    }
+
+    terminalForm.addEventListener("submit", event => {
+      event.preventDefault();
+
+      const command = terminalInput.value.trim().toLowerCase();
+
+      if (!command) return;
+
+      addTerminalLine("terminal-line", "visitor@portfolio:~$ " + command);
+
+      if (command === "clear") {
+        terminalOutput.replaceChildren();
+      } else if (commands[command]) {
+        addTerminalLine("terminal-response", commands[command]);
+      } else {
+        addTerminalLine(
+          "terminal-response",
+          "Command not found. Type 'help' to view available commands."
+        );
+      }
+
+      terminalInput.value = "";
+      terminalOutput.scrollTop = terminalOutput.scrollHeight;
+    });
+
+    // MATRIX BACKGROUND
+
+    const canvas = document.getElementById("matrix");
+    const ctx = canvas.getContext("2d");
+
+    const characters = "01ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    const fontSize = 14;
+
+    let columns = 0;
+    let drops = [];
+    let matrixFrame = 0;
+
+    function resizeMatrix() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      canvas.width = window.innerWidth * dpr;
+      canvas.height = window.innerHeight * dpr;
+
+      canvas.style.width = window.innerWidth + "px";
+      canvas.style.height = window.innerHeight + "px";
+
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      columns = Math.ceil(window.innerWidth / fontSize);
+      drops = Array.from({ length: columns }, () =>
+        Math.random() * -100
+      );
+    }
+
+    function drawMatrix() {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        return;
+      }
+
+      matrixFrame++;
+
+      if (matrixFrame % 2 !== 0) {
+        requestAnimationFrame(drawMatrix);
+        return;
+      }
+
+      ctx.fillStyle = "rgba(7, 16, 12, 0.09)";
+      ctx.fillRect(0, 0, window.innerWidth, window.innerHeight);
+
+      ctx.font = fontSize + "px monospace";
+      ctx.fillStyle = "#63dfa0";
+
+      for (let i = 0; i < drops.length; i++) {
+        const character = characters[
+          Math.floor(Math.random() * characters.length)
+        ];
+
+        ctx.fillText(character, i * fontSize, drops[i] * fontSize);
+
+        if (
+          drops[i] * fontSize > window.innerHeight &&
+          Math.random() > 0.975
+        ) {
+          drops[i] = 0;
+        }
+
+        drops[i] += 0.35;
+      }
+
+      requestAnimationFrame(drawMatrix);
+    }
+
+    resizeMatrix();
+
+    window.addEventListener("resize", resizeMatrix);
+
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      drawMatrix();
+    }
+
+  </script>
+
 </body>
 </html>
